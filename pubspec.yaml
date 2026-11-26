@@ -2,7 +2,7 @@ name: flutter_vrm
 description: >-
   VRM 1.0 avatars on flutter_scene (Flutter GPU): humanoid poses, expressions,
   look-at, and auto blink, from a renderer-independent VRM parser.
-version: 0.1.0-dev.1
+version: 0.1.0-dev.2
 repository: https://github.com/kiarina/flutter_vrm
 issue_tracker: https://github.com/kiarina/flutter_vrm/issues
 topics:

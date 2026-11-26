@@ -59,7 +59,7 @@ Flutter 3.47 以上と、flutter_scene の準備（プラットフォームご�
 ```yaml
 dependencies:
   flutter_scene: ^0.23.0
-  flutter_vrm: ^0.1.0-dev.1
+  flutter_vrm: ^0.1.0-dev.2
 ```
 
 ```dart

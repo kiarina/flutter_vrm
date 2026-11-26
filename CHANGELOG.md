@@ -6,10 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [0.1.0-dev.2] - 2026-11-27
+
 ### Changed
 
 - Development and CI now track flutter_scene master `0e263beb`, which includes #443 (custom
-  attributes) and #502 (shorter shader compiles on ANGLE).
+  attributes), #502 (shorter shader compiles on ANGLE), and the fix for the crash on M3-class
+  and newer GPUs ([bdero/flutter_scene#438](https://github.com/bdero/flutter_scene/pull/438)).
+  The package still works with the published flutter_scene 0.23 and 0.24.
 
 ### Fixed
 
@@ -30,11 +34,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   little below the shoulders, from the front). `mise run portrait` uses it.
 - `mise run portrait <file.vrm>...` takes a bust-up portrait of each model on a transparent
   background and writes it as a PNG (macOS), for avatar pickers and thumbnails.
-
-### Changed
-
-- Development and CI now pin flutter_scene `master` at `aae39f9`, which includes the fix for
-  the crash on M3-class and newer GPUs ([bdero/flutter_scene#438](https://github.com/bdero/flutter_scene/pull/438)).
 
 ## [0.1.0-dev.1] - 2026-09-29
 

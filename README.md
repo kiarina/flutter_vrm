@@ -76,7 +76,7 @@ platform and `dart run flutter_scene:init`); see the
 ```yaml
 dependencies:
   flutter_scene: ^0.23.0
-  flutter_vrm: ^0.1.0-dev.1
+  flutter_vrm: ^0.1.0-dev.2
 ```
 
 ```dart
