@@ -14,6 +14,7 @@ import 'look_at.dart';
 import 'material_handles.dart';
 import 'mtoon.dart';
 import 'node_constraint.dart';
+import 'skinned_bounds.dart';
 import 'spring_bone.dart';
 
 /// A VRM 1.0 avatar in a flutter_scene [Scene].
@@ -43,6 +44,7 @@ class VrmAvatar {
     required this.constraints,
     required this.springBones,
     required this.hitShapes,
+    required this.skinnedBounds,
     required List<VrmMToonMaterialHandle> mtoonMaterials,
   }) : _mtoonMaterials = mtoonMaterials;
 
@@ -69,6 +71,11 @@ class VrmAvatar {
 
   /// The swaying chains (hair, clothes) of `VRMC_springBone`.
   final VrmSpringBoneSystem springBones;
+
+  /// Keeps the skinned meshes' culling bounds around the posed skeleton,
+  /// so they are not culled when the hips travel or the pose leaves the
+  /// rest extent. [update] refreshes them.
+  final VrmSkinnedBounds skinnedBounds;
 
   /// Automatic blinking; set [VrmAutoBlink.enabled] to false to drive
   /// `blink` yourself.
@@ -218,6 +225,7 @@ class VrmAvatar {
         gltf: document.gltf,
       ),
       springBones: VrmSpringBoneSystem(document.springBone, nodes, imported),
+      skinnedBounds: VrmSkinnedBounds(document.gltf, binary, nodes),
       mtoonMaterials: mtoonHandles,
     );
   }
@@ -267,7 +275,8 @@ class VrmAvatar {
   ///
   /// Order: humanoid pose, look-at (which reads the posed head and may set
   /// eye rotations or look expressions), node constraints, spring bones
-  /// (which follow the posed body), then expressions.
+  /// (which follow the posed body), then expressions, and last the skinned
+  /// meshes' culling bounds.
   ///
   /// Pass the [camera] that draws the avatar so MToon outlines sized in
   /// screen coordinates follow its field of view.
@@ -287,6 +296,7 @@ class VrmAvatar {
     springBones.update(deltaSeconds);
     autoBlink.update(deltaSeconds, expressions);
     expressions.apply();
+    skinnedBounds.update();
   }
 }
 

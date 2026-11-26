@@ -255,6 +255,10 @@ class _ViewerPageState extends State<ViewerPage> {
     final a = avatar;
     if (a == null) return;
     a.humanoid.resetPose();
+    // `travel` moves the focus with the hips; come back to the middle.
+    focus
+      ..x = 0
+      ..z = 0;
     player = null;
     if (pose.endsWith('.vrma')) {
       _playAnimation(a, pose);
@@ -316,8 +320,22 @@ class _ViewerPageState extends State<ViewerPage> {
           ),
         );
       }
+      if (pose == 'travel') {
+        final t = elapsed.inMicroseconds / 1e6;
+        final rest = a.humanoid.restModelPosition(VrmHumanBone.hips)!;
+        a.humanoid.setHipsPosition(
+          rest + vm.Vector3(math.sin(t * 2 * math.pi / 6) * 2.5, 0, 0),
+        );
+      }
       player?.update(dt);
       a.update(dt, camera: camera);
+      if (pose == 'travel') {
+        // The camera follows the hips, so the body stays in the middle.
+        final hips = a.humanoid.worldPosition(VrmHumanBone.hips)!;
+        focus
+          ..x = hips.x
+          ..z = hips.z;
+      }
       _drawHitShapes(a);
     }
   }

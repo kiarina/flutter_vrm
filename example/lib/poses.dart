@@ -21,6 +21,9 @@ final Map<String, Map<VrmHumanBone, Quaternion>> kPoses = {
   'idle': _relaxedArms,
   // The hips turn back and forth in main.dart, to watch spring bones swing.
   'turn': _relaxedArms,
+  // The hips travel sideways in main.dart (as root motion does), to check
+  // that skinned meshes stay visible away from the rest place.
+  'travel': _relaxedArms,
   'sit': {
     ..._relaxedArms,
     VrmHumanBone.leftUpperLeg: _about(1, 0, 0, -90),

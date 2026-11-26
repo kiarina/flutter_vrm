@@ -13,6 +13,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
+- Skinned meshes (hair, clothes, the body) no longer vanish when the hips travel away from the
+  rest place (root motion) or the pose leaves the rest extent. flutter_scene culls a skinned
+  primitive with bounds baked from its rest pose and glTF animations, which runtime poses never
+  reach. `VrmAvatar.update` now fits each skinned primitive's bounds to the joints that move it,
+  grown by the farthest vertex's distance from those joints (`VrmSkinnedBounds`). The example's
+  `POSE=travel` shows it.
+- glTF accessors of type `MAT4` (inverse bind matrices) are now read.
 - Translucent unlit materials (`KHR_materials_unlit` with `alphaMode` `BLEND` or `MASK`) now
   blend. flutter_scene's importer left them opaque, so their transparent parts cut holes
   through the model and whatever was behind it.

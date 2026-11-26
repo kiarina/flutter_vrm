@@ -45,6 +45,10 @@
 - flutter_scene の runtime importer は unlit（`KHR_materials_unlit`）の材質の `alphaMode` を読まず、常に不透明にする。
   `VrmAvatar.fromImported` が glTF の値から補う（`MASK` は unlit に cutoff が無いので blend）。確認は
   `test/runtime/unlit_alpha_test.dart` と、みぃねこの口（閉じた口の面が半透明の unlit）
+- flutter_scene は skinned mesh の描画の範囲（カリングに使う）を、読み込み時に休止姿勢と glTF のアニメーションから焼く。実行時に付けた姿勢は
+  含まれないので、hips が遠くへ動く（root motion）と、画面にあるのに消える。`VrmSkinnedBounds` が毎フレーム、各 primitive を動かす骨の位置の箱を
+  「頂点とその骨の休止姿勢での最大距離」だけ広げて差し替える（線形ブレンドのスキンなら、骨の拡大縮小が無い限り包む）。確認は
+  `test/runtime/skinned_bounds_test.dart` と example の `POSE=travel`（腰が左右に 2.5 m 動き、カメラが追う）
 - flutter_scene の runtime importer は glTF のデータを変えずに読み込み、根のノードに Z の反転を置く。
   そのためこのパッケージの計算はすべてその根の子の空間（= glTF / VRM のモデル空間）で行う
 
@@ -73,7 +77,7 @@
 - 骨や視線の計算は、軸がそろっていない休止姿勢のリグ（`test/runtime/runtime_test.dart` の `chainVrm`）で確かめる
 - 見た目の確認は example で行う。`--dart-define` の `MODEL`・`POSE`・`EXPRESSIONS`（例 `happy=1,aa=0.5`）・`YAW`・
   `FRAMING=face`・`FOCUS_OFFSET`・`AA`（`msaa` など）・`MTOON=false` で、操作せずに同じ画面を再現できる。
-  `EXPRESSIONS` に `blink` を入れると自動まばたきが止まる。`POSE=turn` は腰を左右にひねって揺れものを見せ、`POSE=test.vrma` のように
+  `EXPRESSIONS` に `blink` を入れると自動まばたきが止まる。`POSE=turn` は腰を左右にひねって揺れものを見せ、`POSE=travel` は腰を左右に動かして（カメラが追う）カリングを見せ、`POSE=test.vrma` のように
   `.vrma` のファイル名を渡すと VRM Animation を再生する
 - 読み込み時間は `LOADS=4` で同じモデルを 4 回読み、「flutter_scene の読み込み + flutter_vrm」の内訳を並べる。1 回目だけ遅いときは、
   初めて描くフレームの準備を待たされていることがある（Windows。ANGLE がシェーダーを D3DCompile で変換する時間で、起動のたびにやり直す。
